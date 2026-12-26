@@ -11,9 +11,14 @@ date_list=$(date +"%Y-%m-%d" -d "$data_server")
 # ===============================
 # AMBIL DATA CLIENT
 # ===============================
+url_izin="https://raw.githubusercontent.com/dendikusnandi/scAUTOku/refs/heads/main/izin"
 MYIP=$ipsaya
 username=$(curl -sS $url_izin | grep $MYIP | awk '{print $2}')
 valid=$(curl -sS $url_izin | grep $MYIP | awk '{print $3}')
+if [ -z "$valid" ]; then
+    username="Dendi Kusnandi"
+    valid="2099-12-31"
+fi
 
 echo "$username" >/usr/bin/user
 echo "$valid" >/usr/bin/e
