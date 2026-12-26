@@ -639,8 +639,13 @@ else
 fi
 
 # Install Xray
-if ! command -v xray >/dev/null 2>&1; then
-    bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u www-data --version 25.2.18
+if [ ! -x /usr/local/bin/xray ]; then
+    bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u www-data
+    if [ ! -x /usr/local/bin/xray ]; then
+        echo -e "${red}Failed to install Xray${neutral}"
+    else
+        echo -e "${green}Xray latest installed: $(/usr/local/bin/xray version | head -1)${neutral}"
+    fi
 else
     echo -e "${green}Xray is already installed, skipping installation${neutral}"
 fi

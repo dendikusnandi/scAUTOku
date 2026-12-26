@@ -528,7 +528,7 @@ echo -e "${orange}│${neutral} 1) Xray (V1.8.3)"
 echo -e "${orange}│${neutral} 2) Xray (V1.8.17)"
 echo -e "${orange}│${neutral} 3) Xray (V24.10.31)"
 echo -e "${orange}│${neutral} 4) Xray (V25.1.1)"
-echo -e "${orange}│${neutral} 5) Xray (V25.2.18)"
+echo -e "${orange}│${neutral} 5) Xray (V26.12.22)"
 echo -e "${orange}│${neutral} x) Exit to menu"
 echo -e "${orange}└──────────────────────────────────────┘${neutral}"
 read -p "Choose an option [1-5 or x]: " pilihan
@@ -567,7 +567,7 @@ systemctl restart vmess@config vless@config trojan@config shadowsocks@config
 ;;
 5)
 sudo mv /usr/local/bin/xray /usr/local/bin/xray.bak && \
-bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u www-data --version 25.2.18
+bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install -u www-data --version 26.12.22
 sed -i 's/"enabled": true/"enabled": false/' /etc/xray/vmess/config.json \
 /etc/xray/vless/config.json \
 /etc/xray/trojan/config.json \
